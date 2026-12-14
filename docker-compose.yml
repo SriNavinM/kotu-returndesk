@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: returndesk
+      POSTGRES_PASSWORD: returndesk
+      POSTGRES_DB: returndesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U returndesk"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  dbdata:
