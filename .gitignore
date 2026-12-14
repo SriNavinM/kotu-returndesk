@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+score_report.json
+__pycache__/
+.pytest_cache/
